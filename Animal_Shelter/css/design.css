@@ -1,0 +1,267 @@
+/********************************************************Color de fondo HTML*******************************************************/
+html{ 
+	background-color: #F7EDBE; /*Amarillo*/
+}
+/*********************************************************Header y Foother*********************************************************/
+header { 
+	padding: 30px;
+	text-align: center;
+	border-radius: 50px;
+	background-color: #F2DEC4; /*Canela*/
+}
+footer {
+	padding: 10px;
+	text-align: center;
+	font-style: italic;
+	color: #000000; /*Negro*/
+}
+/*************************************************************Titulos*************************************************************/
+h1{
+	font-size: 40px;
+	font-weight: bold;
+	color: #000000; /*Negro*/
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+}
+h2{
+	font-size: 30px;
+	color: #000000; /*Negro*/
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+}
+h3{
+	font-size: 20px;
+	color: #785E3C; /*Marron*/
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+}
+/******************************************************Estilo de los textos******************************************************/
+* {
+	box-sizing: border-box;
+}
+p {
+	color: #000000; /*Negro*/
+	font-size: 15px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	box-sizing: border-box;
+}
+.titular {
+	font-style: italic;
+}
+.resaltado{
+	font-weight: bold;
+}			
+.matizado{
+	font-style: italic;
+	text-decoration: underline;
+}
+.subrayado {
+	background-color: #D7E1F7; /*Azul Claro*/
+}
+.centrado {
+	text-align: center;
+}
+.link{
+	font-size: 20px;
+	text-decoration: none;
+	color: #F7EDBE; /*Amarillo*/
+}
+	.link:hover {
+		font-weight: bold;
+		color: #FFFFFF; /*Blanco*/
+	}
+	.link:focus{
+		border: 2px solid #46567A; /*Azul Oscuro*/
+		font-weight: bold;
+		color: #FFFFFF; /*Blanco*/
+}
+	.link:visited {
+		color: #D7E1F7; /*Azul Claro*/
+}
+ul, li {
+	color: #FFFFFF; /*Blanco*/
+}
+/**********************************************************Menu dropdown**********************************************************/
+.barra {
+	margin: 5px;
+	display: flex; 
+	flex-direction: row; 
+	align-items: center;
+	justify-content: center;
+	color: #000000; /*Negro*/
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+}	
+	.dropdown {
+		padding: 15px;
+		border-radius: 25px;
+		margin: 5px;
+		width: 300px;
+		height: 50px;
+		text-align: center;
+		background-color: #785E3C; /*Marron*/		
+		z-index: 99;
+	}
+	.dropdown a{
+		text-decoration: none;
+		color: #FFFFFF; /*Blanco*/
+	}
+	.dropdown:hover {
+		background-color: #46567A; /*Azul Oscuro*/
+	}
+	.dropdown a:hover{
+		font-weight: bold;
+		color: #FFFFFF; /*Blanco*/
+		background-color: #46567A; /*Azul Oscuro*/
+	}
+	.dropdown:hover .dropdown-content {
+		display: block;	
+	}
+		.dropdown-content {
+			display: none;
+			position: static;
+			border: 4px solid #46567A; /*Azul Oscuro*/
+			background-color: #D7E1F7; /*Azul Claro*/
+			min-width: 100px;	
+		}
+			.dropdown-content a {
+				display: block;
+				padding: 10px;
+				text-decoration: none;
+				color: #000000; /*Negro*/
+			}
+			.dropdown-content a:hover {
+				font-weight: bold;
+			}
+			.dropdown-content:hover .dropright-content {
+				display: block;
+			}
+				.dropright-content {
+					display: none;
+					position: static;
+					min-width: 100px;
+				}
+				.dropright-content a:hover {
+					background-color: #D7E1F7; /*Azul Claro*/
+				}
+				.dropdown-content:hover .dropright-content {
+					background-color: #FFFFFF; /*Blanco*/					
+					display: inline-block;
+				}
+/***************************************************Contenido de la web en columnas************************************************/
+section{
+	margin: 5px;
+}
+.columnas {
+	display: flex;	
+	flex-direction: row; 
+	justify-content: center;
+}
+	.columnaL{
+		color: white;
+		text-align: ;
+		padding: 5px;
+		margin: 5px;
+		width: 50px;
+		flex-grow: 1;
+		border-radius: 25px;
+		background-color: #785E3C; /*Marron*/
+	}
+	.columnaR {
+		color: white;
+		padding: 5px;
+		margin: 5px;
+		width: 100px;
+		flex-grow: 4;
+	}
+.adopcion {
+	display: flex; 
+	flex-wrap: wrap;
+	justify-content: center;
+}
+	.mascota {
+		padding: 10px;
+		margin: 10px;
+		border-radius: 20px;
+		background-color: #F7EDBE; /*Amarillo*/
+	}
+		.mascota:hover {
+			border: 2px solid #46567A; /*Azul Oscuro*/
+			background-color: #D7E1F7; /*Azul Claro*/
+		}
+		.mascota img {
+			width: 400px;
+			height: 400px;
+		}
+	.nombre a {
+		padding: 5px;
+		margin: 10px;
+		border-radius: 20px;
+		display: flex;
+		justify-content: center;
+		background-color: #785E3C; /*Marron*/
+		text-decoration: none;
+		color: #F2DEC4; /*Canela*/
+		font-family: Verdana, Arial, Helvetica, sans-serif;
+	}
+		.nombre a:hover{
+			font-weight: bold;
+			text-decoration: none;
+			color: #FFFFFF; /*Blanco*/
+			background-color: #46567A; /*Azul Oscuro*/
+		}
+/***************************************************Contenido de la web en bloque************************************************/
+.bloques {
+	display: flex;	
+	flex-direction: column; 
+	justify-content: center;
+}
+	.bloque {
+		color: white;
+		text-align: justify;
+		padding: 40px;
+		margin: 10px;
+		border-radius: 50px;
+		background-color: #D7E1F7; /*Azul Claro*/
+	}
+		.bloque img{
+			width: 100%;
+			height: 100%;
+		}
+		.bloque table, th, td{
+			table-layout: fixed;
+			width: 100%;
+			margin: auto;
+			border: 4px solid #785E3C; /*Marron*/
+			border-collapse: collapse;
+			text-align: center;
+			color: #46567A; /*Azul Oscuro*/
+			background-color: #F7EDBE; /*Amarillo*/
+		}
+			td:hover{
+				background-color: #F2DEC4; /*Canela*/
+			}
+		.bloque table th {
+			font-size: 20px;
+		}
+		.bloque table p, ul, li{
+			font-size: 12px;
+			text-align: start;
+			color: #785E3C; /*Marron*/
+		}
+		.bloque table .titular{
+			text-align: center;
+			font-size: 15px;
+		}	
+	.logo {
+		margin: 5px;
+		align-items: center;
+		justify-content: center;
+		background-color: #FFFFFF; /*Blanco*/	 
+	}
+/************************************************************Formulario***********************************************************/
+.formulario table {
+	table-layout: fixed;
+	width: 70%;
+	margin: auto;
+	border-collapse: collapse;
+	text-align: center;		
+	color: #46567A; /*Azul Oscuro*/	
+}
+/**********************************************************Menu dropdown**********************************************************/

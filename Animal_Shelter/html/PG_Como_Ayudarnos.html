@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html style="background-image:url('../img/backgrounds/background1.jpg')">
+<head>
+	<title>[COMO AYUDARNOS]</title>
+	<meta charset="UTF-8"> <!--Linea para que se visualicen las tildes y otros caracteres-->
+	<script type="text/javascript" src="../script/code.js"></script> <!-- Se enlaza el JavaScript -->
+	<link rel="stylesheet" type="text/css" href="../css/design.css" /> <!--Enlace a documento de estilo CSS-->
+</head>
+<body onload="getVoluntarioFormResponse();">
+<!--------------------------------------------------------Header--------------------------------------------------------->	
+<header>
+<a name="inicio"></a> <!--Enlace interno (Destino)-->
+<h1>
+	<img src="../img/paw.png" width="20" height="20"/>
+	Como Ayudarnos
+	<img src="../img/paw.png" width="20" height="20"/>
+</h1>
+<p class="titular">Trabajamos para <span class="resaltado">proteger a los animales de la crueldad y el abandono</span>, y para 
+<span class="resaltado">encontrar hogares permanentes</span> para aquellos que han sido dejados atrás.</p>
+	<div class="barra">
+	<div class="dropdown">
+		<a href="PG_Principal.html">☙VOLVER AL INICIO❧</a>
+	</div>	
+</div>		
+</header>
+<!------------------------------------------------------Seccion 1------------------------------------------------------->	
+<section>
+<div class="columnas">
+	<div class="columnaR">
+		<div class="bloque">
+			<a name="registro"></a> <!--Enlace interno (Destino)-->		
+			<h2>☙La importancia de las casas de acogida para la educación y la socialización❧</h2>
+			<p class="titular">las casas de acogida <span class="matizado">juegan un papel fundamental</span> para el futuro de las mascotas adoptadas. 
+				Las casas de acogida son personas o familias que <span class="resaltado">ofrecen temporalmente su hogar y su tiempo</span> a una mascota que 
+				espera encontrar una adopción definitiva. De esta manera, le proporcionan un ambiente familiar, seguro y 
+				afectuoso, donde la mascota puede recuperar su confianza y aprender las normas básicas de convivencia. Además, 
+				le facilitan la transición hacia su hogar definitivo, al prepararla para las distintas situaciones que se 
+				encontrará en su nueva vida.
+			</p>			
+			<p class="botonesRegistro">
+				<input type="submit" id="btnVisibilidad" onclick="registro()" value="REGISTRARSE"/>
+				<input type="submit" id="btnVisibilidad" onclick="modificar()" value="MODIFICAR"/>
+			</p>
+			<div id="registro" class="formulario">			
+				<h2>☙Darse de alta❧</h2>
+				<form>
+					<table>
+						<tr>
+							<th colspan="2" class="titular">Sobre ti</th> <!-- Datos del Adoptante -->
+						</tr>
+						<tr>
+							<td>Nombre de usuario:</td>
+							<td><input type="text" name="username" required></td>
+						</tr>
+						<tr>
+							<td>Nombre:</td>
+							<td><input type="text" name="name" required></td>
+						</tr>
+						<tr>
+							<td>Dirección:</td>
+							<td><input type="text" name="address" required></td>
+						</tr>	
+						<tr>
+							<td>Genero:</td>
+							<td>
+								<label><input type="radio" name="gender" value="male" required> Hombre </label>
+								<label><input type="radio" name="gender" value="female" required> Mujer </label>
+								<label><input type="radio" name="gender" value="other" required> Otro </label>
+							</td>
+						</tr>
+						<tr>
+							<td>Edad:</td>
+							<td><input type="date" name="age" required></td>
+						</tr>			
+						<tr>
+							<th colspan="2" class="titular">Intereses</th> <!-- Datos del Animal -->
+						</tr>	
+						<tr>
+						<td>¿Qué desea hacer adoptar o acoger?</td>
+							<td>
+								<label><input type="checkbox" name="type" value="adoption" required> Adoptar </label>
+								<label><input type="checkbox" name="type" value="fostering" required> Acoger </label>
+							</td>
+						</tr> 			              				
+						<tr>
+							<td>Tipo del animal:</td>
+							<td>
+								<label><input type="checkbox" name="interested" value="dog" required> Perro </label>
+								<label><input type="checkbox" name="interested" value="cat" required> Gato </label>
+							</td>
+						</tr>                
+						<tr>
+							<th colspan="2" class="titular">Otros datos</th> <!-- Otros -->
+						</tr>
+						<tr>
+							<td>¿Por qué quieres adoptar/acoger?</td>
+							<td><textarea name="razonAdopcion" rows="5" cols="50%" name="textLong" wrap="hard">Quiero adoptar/acoger porque...</textarea></td>
+						</tr>           
+						<tr> <!-- Botones -->
+							<td colspan="2">
+								<input type="submit" id="btnFormulario" onclick="sendDataNewVolunteer();" value="REGISTRARSE"/>
+								<input type="reset" id="btnFormulario" value="RESETEAR"/>
+							</td>
+						</tr>
+					</table>
+				</form>
+				</br>
+			</div>
+			<div id="modificar" class="formulario">
+				<h2>☙Modificar mis datos❧</h2>
+				<form>
+					<table>
+						<tr>
+							<td>Usuario:</td>
+							<td><input type="text" name="username" required></td>
+						</tr>
+						<tr>
+							<th colspan="2" class="titular">Sobre ti</th> <!-- Datos del Adoptante -->
+						</tr>							
+						<tr>
+							<td>Nombre:</td>
+							<td><input type="text" name="name" required></td>
+						</tr>
+						<tr>
+							<td>Dirección:</td>
+							<td><input type="text" name="address" required></td>
+						</tr>	
+						<tr>
+							<td>Genero:</td>
+							<td>
+								<label><input type="radio" name="gender" value="male" required> Hombre </label>
+								<label><input type="radio" name="gender" value="female" required> Mujer </label>
+								<label><input type="radio" name="gender" value="other" required> Otro </label>
+							</td>
+						</tr>			
+						<tr>
+							<th colspan="2" class="titular">Intereses</th> <!-- Datos del Animal -->
+						</tr>	
+						<tr>
+						<td>¿Qué desea hacer adoptar o acoger?</td>
+							<td>
+								<label><input type="checkbox" name="type" value="adoption" required> Adoptar </label>
+								<label><input type="checkbox" name="type" value="fostering" required> Acoger </label>
+							</td>
+						</tr> 			              				
+						<tr>
+							<td>Tipo del animal:</td>
+							<td>
+								<label><input type="checkbox" name="interested" value="dog" required> Perro </label>
+								<label><input type="checkbox" name="interested" value="cat" required> Gato </label>
+							</td>
+						</tr>                							          
+						<tr> <!-- Botones -->
+							<td colspan="2">
+								<input type="submit" id="btnFormulario" onclick="sendDataModifyVolunteer();" value="MODIFICAR"/>
+								<input type="reset" id="btnFormulario" value="RESETEAR"/>
+							</td>
+						</tr>
+					</table>
+				</form>
+				</br>
+			</div>
+		</div>
+</section>
+<!------------------------------------------------------Seccion 2------------------------------------------------------->
+<section>
+	<div class="bloque">
+		<a name="donaciones"></a> <!--Enlace interno (Destino)-->
+		<h2>☙Donaciones❧</h2>
+		<p>
+			<table>
+				<tr> <!--Fila (1)-->
+					<th></th> <!--Fila (1) Columna (1)-->
+					<th><span class="matizado"> ☙ LUNES ❧ </span></th> <!--Fila 1 Columna 2-->
+					<th><span class="matizado"> ☙ MARTES ❧ </span></th> <!--Fila 1 Columna 3-->
+					<th><span class="matizado"> ☙ MIERCOLES ❧ </span></th> <!--Fila 1 Columna 4-->
+					<th><span class="matizado"> ☙ JUEVES ❧ </span></th> <!--Fila 1 Columna 5-->
+					<th><span class="matizado"> ☙ VIERNES ❧ </span></th> <!--Fila 1 Columna 6-->
+					<th><span class="matizado"> ☙ SABADO ❧ </span></th> <!--Fila 1 Columna 7-->
+					<th><span class="matizado"> ☙ DOMINGO ❧ </span></th> <!--Fila 1 Columna 8-->
+				</tr>
+				<tr> <!--Fila (2)-->
+					<th> 【 08:00-10:00 】 </th> <!--Fila(2) Columna(1)-->			
+					<td rowspan="3"> <!--Fila(2,3,4) Columna(2)-->	
+						<p>
+							<span class="titular"> ｢ Donaciones monetarias y Trasportines ｣ </span>
+							<ul><li>Donaciones <span class="subrayado">monetarias</span> (Donacion minima 5€).</li>
+								</br>
+								<li><span class="subrayado">Trasportines</span> y/o <span class="subrayado">camas</span> de cualquier tamaño.</li>
+							</ul>
+						</p>
+					</td>
+					<td colspan="4"> <!--Fila(2) Columna(3,4,5)-->
+						<p>
+							<span class="titular"> ｢ Donaciones monetarias ｣ </span>
+								<ul><li>Donaciones <span class="subrayado">monetarias</span> (Donacion minima 5€).</li>
+							</ul>
+						</p>
+					</td>
+					<td rowspan="3"> <!--Fila(2,3,4) Columna(2)-->	
+						<p>
+							<span class="titular"> ｢ Transferencias y Comida ｣ </span>
+								<ul><li>Donaciones <span class="subrayado">monetarias</span> (Donacion minima 5€).</li>
+									</br>
+								<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+							</ul>
+						</p>
+					</td>
+					<td rowspan="7" class="centrado"> <!--Fila(2,3,4,5,6,7,8) Columna(8)-->	
+						<p class="titular">
+							｢ CERRADO ｣
+						</p>
+					</td>
+				</tr>
+				<tr> <!--Fila (3)-->
+					<th> 【 10:00-12:00 】 </th> <!--Fila(3) Columna(1)-->	
+					<td rowspan="2"> <!--Fila(3,4) Columna(3)-->
+						<p>
+							<span class="titular"> ｢ Juguetes ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li>Se aceptan donaciones de <span class="subrayado">juguetes</span> grandes.</li>
+							</ul>
+						</p>
+					</td>
+					<td rowspan="2"> <!--Fila(3,4) Columna(4)-->					
+						<p>
+							<span class="titular"> ｢ Juguetes y Transferencias ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li>Donaciones <span class="subrayado">monetarias</span> (Donacion minima 5€).</li>
+							</ul>
+						</p>
+					</td>
+					<td rowspan="2"> <!--Fila(3,4) Columna(5)-->	
+						<p>
+							<span class="titular"> ｢ Juguetes ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li>Se aceptan donaciones de <span class="subrayado">juguetes</span> grandes.</li>
+							</ul>
+						</p>
+					</td>
+					<td rowspan="2"> <!--Fila(3,4) Columna(6)-->						
+						<p>
+							<span class="titular"> ｢ Juguetes y Trasportines ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li><span class="subrayado">Trasportines</span> y/o <span class="subrayado">camas</span> de cualquier tamaño.</li>
+							</ul>
+						</p>
+					</td>
+				</tr>
+				<tr> <!--Fila (4)-->
+					<th> 【 12:00-14:00 】 </th> <!--Fila(4) Columna(1)-->	
+				</tr>
+				<tr> <!--Fila (5)-->
+					<th> 【 14:00-16:00 】 </th> <!--Fila(5) Columna(1)-->	
+					<td colspan="5" class="centrado"> <!--Fila(5) Columna(2,3,4,5,6)-->
+						<p class="titular">
+							｢ DESCANSO ｣
+							
+						</p>
+					</td>
+					<td rowspan="4" class="centrado"> <!--Fila(5,6,7,8) Columna(7)-->	
+						<p class="titular">
+							｢ CERRADO ｣
+						</p>
+					</td>				
+				</tr>
+				<tr> <!--Fila (6)-->
+					<th> 【 16:00-18:00 】 </th> <!--Fila(6) Columna(1)-->	
+					<td> <!--Fila(6) Columna(2)-->	
+						<p>
+							<span class="titular"> ｢ Juguetes ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li>Se aceptan donaciones de <span class="subrayado">juguetes</span> grandes.</li>
+							</ul>
+						</p>
+					</td>
+					<td rowspan="2"> <!--Fila(6,7) Columna(3)-->						
+						<p>
+							<span class="titular"> ｢ Juguetes y Trasportines ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li><span class="subrayado">Trasportines</span> y/o <span class="subrayado">camas</span> de cualquier tamaño.</li>
+							</ul>
+						</p>					
+					</td>
+					<td rowspan="2"> <!--Fila(6,7) Columna(4)-->					
+						<p>
+							<span class="titular"> ｢ Comida ｣ </span>
+							<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+								</br>
+								<li><span class="subrayado">Premios y chucherias.</span></li>	
+							</ul>								
+						</p>					
+					</td>
+					<td rowspan="2"> <!--Fila(6,7) Columna(5)-->
+						<p>
+							<span class="titular"> ｢ Comida  ｣ </span>
+							<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+								</br>
+								<li><span class="subrayado">Premios y chucherias.</span></li>	
+							</ul>						
+						</p>					
+					</td>
+					<td> <!--Fila(6) Columna(6)-->
+						<p>
+							<span class="titular"> ｢ Juguetes ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li>Se aceptan donaciones de <span class="subrayado">juguetes</span> grandes.</li>
+							</ul>
+						</p>							
+					</td>
+				</tr>
+				<tr> <!--Fila (7)-->
+					<th> 【 18:00-19:00 】 </th> <!--Fila(7) Columna(1)-->	
+					<td rowspan="2"> <!--Fila(7,8) Columna(2)-->	
+						<p>						
+							<span class="titular"> ｢ Comida ｣ </span>
+							<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+								</br>
+								<li><span class="subrayado">Premios y chucherias.</span></li>	
+							</ul>							
+						</p>					
+					</td>
+					<td rowspan="2"> <!--Fila(7,8) Columna(6)-->	
+						<p>
+							<span class="titular"> ｢ Comida ｣ </span>
+							<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+								</br>
+								<li><span class="subrayado">Premios y chucherias.</span></li>	
+							</ul>							
+						</p>					
+					</td>
+				</tr>	
+				<tr> <!--Fila (8)-->
+					<th> 【 19:00-21:00 】 </th> <!--Fila(8) Columna(1)-->
+					<td> <!--Fila(8) Columna(3)-->
+						<p>						
+							<span class="titular"> ｢ Comida ｣ </span>
+							<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+								</br>
+								<li><span class="subrayado">Premios y chucherias.</span></li>	
+							</ul>							
+						</p>					
+					</td>
+					<td> <!--Fila(8) Columna(4)-->
+						<p>						
+							<span class="titular"> ｢ Juguetes ｣ </span>
+							<ul><li>Se aceptan donaciones de <span class="subrayado">juguetes</span> pequeños.</li>
+								</br>
+								<li>Se aceptan donaciones de <span class="subrayado">juguetes</span> grandes.</li>
+							</ul>								
+						</p>					
+					</td>
+					<td> <!--Fila(8) Columna(5)-->
+						<p>						
+							<span class="titular"> ｢ Comida ｣ </span>
+							<ul><li><span class="subrayado">Comida seca y humeda</span> para mascotas de cualquier edad.</li>
+								</br>
+								<li><span class="subrayado">Premios y chucherias.</span></li>	
+							</ul>							
+						</p>					
+					</td>
+				</tr>
+			</table>
+			<div>
+				<h3>☙Prioridades y necesidades❧</h3>      
+				<ol type="1">
+					<li><span class="resaltado">Donaciones monetarias</span> para gastos veterinarios.</li>
+					<ol type="a">
+						<li><span class="matizado">Castrar</span> perros y gatos callejeros.</li>
+						<li><span class="matizado">Atencion veterinaria</span> a perros y patos callejeros.</li>
+					</ol>
+					<li><span class="resaltado">Comida</span>.</li>
+					<li><span class="resaltado">Voluntarios</span> para ayudar.</li>
+					<ol type="a">
+						<li><span class="matizado">Voluntarios con vehiculo propio</span> para transportar animales.</li>
+					</ol>
+				</ol>
+			</div>
+		</p>
+	</div>
+</section>
+<!---------------------------------------------------------Audio--------------------------------------------------------->
+<audio loop autoplay>
+<source src="../audio/background_music.mp3" type="audio/mp3"/>
+</audio>
+<!--------------------------------------------------------Footer--------------------------------------------------------->
+<footer>
+<a href="#inicio">Volver arriba</a> <!--Enlace interno (Destino)-->
+<div>Alex Irazola - Víctor Sabatel - Xabier Garcia - Jagoba Etxegarai</div>
+</footer>
+</body>
+</html>

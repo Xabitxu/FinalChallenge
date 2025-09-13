@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<xs:schema version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:attributeGroup name="atrs">
+        <xs:attribute name="type">
+            <xs:simpleType>
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="adoption"/>
+                    <xs:enumeration value="fostering"/>
+                    <xs:enumeration value="both"/>
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+        <xs:attribute name="code" type="xs:integer"/>
+    </xs:attributeGroup>
+    
+    <xs:attributeGroup name="pics">
+        <xs:attribute name="src" type="xs:string"/>
+    </xs:attributeGroup>
+    
+    <xs:element name="animal_shelter">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="pets">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="dogs">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="dog" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="picture">
+                                                        <xs:complexType>
+                                                            <xs:attributeGroup ref="pics"/>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <xs:element name="name" type="xs:string"/>
+                                                    <xs:element name="breed" type="xs:string" default="Mix"/>
+                                                    <xs:element name="gender">
+                                                        <xs:simpleType>
+                                                            <xs:restriction base="xs:string">
+                                                                <xs:enumeration value="male"/>
+                                                                <xs:enumeration value="female"/>
+                                                            </xs:restriction>
+                                                        </xs:simpleType>
+                                                    </xs:element>
+                                                    <xs:element name="age" type="xs:integer"/>
+                                                    <xs:element name="availability" type="xs:boolean"/>									
+                                                </xs:sequence>
+                                                <xs:attributeGroup ref="atrs"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>												
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="cats">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="cat" maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <xs:element name="picture">
+                                                        <xs:complexType>
+                                                            <xs:attributeGroup ref="pics"/>
+                                                        </xs:complexType>
+                                                    </xs:element>                                                    <xs:element name="name" type="xs:string"/>
+                                                    <xs:element name="breed" type="xs:string" default="Mix"/>
+                                                    <xs:element name="gender">
+                                                        <xs:simpleType>
+                                                            <xs:restriction base="xs:string">
+                                                                <xs:enumeration value="male"/>
+                                                                <xs:enumeration value="female"/>
+                                                            </xs:restriction>
+                                                        </xs:simpleType>
+                                                    </xs:element>
+                                                    <xs:element name="age" type="xs:integer"/>
+                                                    <xs:element name="availability" type="xs:boolean"/>									
+                                                </xs:sequence>
+                                                <xs:attributeGroup ref="atrs"/>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>												
+                                </xs:complexType>														
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="volunteers">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="volunteer" maxOccurs="unbounded">
+                                <xs:complexType>						
+                                    <xs:sequence>	
+                                        <xs:element name="username" type="xs:string"/>
+                                        <xs:element name="name" type="xs:string"/>
+                                        <xs:element name="gender">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="male"/>
+                                                    <xs:enumeration value="female"/>
+                                                    <xs:enumeration value="other"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="age">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:integer">
+                                                    <xs:minInclusive value="18"/>
+                                                    <xs:maxInclusive value="50"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element> 
+                                        <xs:element name="availability" type="xs:boolean"/>							
+                                        <xs:element name="address" type="xs:string"/>
+                                        <xs:element name="interested">
+                                            <xs:simpleType>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="dogs"/>
+                                                    <xs:enumeration value="cats"/>
+                                                    <xs:enumeration value="both"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>								
+                                        </xs:element>
+                                        <xs:element name="fostering" type="xs:string" minOccurs="0" maxOccurs="3"/>
+                                    </xs:sequence>
+                                    <xs:attribute name="type">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="adoption"/>
+                                                <xs:enumeration value="fostering"/>
+                                                <xs:enumeration value="both"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>								
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                    <xs:unique name="username">
+                        <xs:selector xpath="volunteer"/>
+                        <xs:field xpath="username"/>
+                    </xs:unique>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html style="background-image:url('../img/backgrounds/background1.jpg')">
+<head>
+	<title>[FORMULARIO]</title>
+	<meta charset="UTF-8"> <!--Linea para que se visualicen las tildes-->
+	<script type="text/javascript" src="../script/code.js"></script> <!-- Se enlaza el JavaScript -->
+	<link rel="stylesheet" type="text/css" href="../css/design.css" /> <!--Enlace a documento de estilo CSS-->
+</head>
+<body>
+<!--------------------------------------------------------Header--------------------------------------------------------->	
+	<header>
+		<a name="inicio"></a> <!--Enlace interno (Destino)-->
+		<h1>
+			<img src="../img/paw.png" width="20" height="20"/>
+			Formulario para Adopcion y/o Acogida
+			<img src="../img/paw.png" width="20" height="20"/>
+		</h1>
+		<div class="barra">
+			<div class="dropdown">
+				<a href="PG_Principal.html">☙VOLVER AL INICIO❧</a>
+			</div>
+		</div>
+	</header>
+		<div class="bloque">
+			<h2>☙La importancia de las casas de acogida para la educación y la socialización❧</h2>
+			<p class="titular">las casas de acogida <span class="matizado">juegan un papel fundamental</span> para el futuro de las mascotas adoptadas. 
+				Las casas de acogida son personas o familias que <span class="resaltado">ofrecen temporalmente su hogar y su tiempo</span> a una mascota que 
+				espera encontrar una adopción definitiva. De esta manera, le proporcionan un ambiente familiar, seguro y 
+				afectuoso, donde la mascota puede recuperar su confianza y aprender las normas básicas de convivencia. Además, 
+				le facilitan la transición hacia su hogar definitivo, al prepararla para las distintas situaciones que se 
+				encontrará en su nueva vida.
+			</p>
+			<div class="formulario">
+			<h2>☙Modificar mis datos❧</h2>
+			<form>
+				<table>
+					<tr>
+						<td>Usuario:</td>
+						<td><input type="text" name="username" required></td>
+					</tr>
+					<tr>
+						<th colspan="2" class="titular">Sobre ti</th> <!-- Datos del Adoptante -->
+					</tr>							
+					<tr>
+						<td>Nombre:</td>
+						<td><input type="text" name="name" required></td>
+					</tr>
+					<tr>
+						<td>Dirección:</td>
+						<td><input type="text" name="address" required></td>
+					</tr>	
+					<tr>
+						<td>Genero:</td>
+						<td>
+							<label><input type="radio" name="gender" value="male" required> Hombre </label>
+							<label><input type="radio" name="gender" value="female" required> Mujer </label>
+							<label><input type="radio" name="gender" value="other" required> Otro </label>
+						</td>
+					</tr>			
+					<tr>
+						<th colspan="2" class="titular">Intereses</th> <!-- Datos del Animal -->
+					</tr>	
+					<tr>
+					<td>¿Qué desea hacer adoptar o acoger?</td>
+						<td>
+							<label><input type="checkbox" name="type" value="adoption" required> Adoptar </label>
+							<label><input type="checkbox" name="type" value="fostering" required> Acoger </label>
+						</td>
+					</tr> 			              				
+					<tr>
+						<td>Tipo del animal:</td>
+						<td>
+							<label><input type="checkbox" name="interested" value="dog" required> Perro </label>
+							<label><input type="checkbox" name="interested" value="cat" required> Gato </label>
+						</td>
+					</tr>                							          
+					<tr> <!-- Botones -->
+						<td colspan="2">
+							<input type="submit" onclick="alert('[Su peticion se ha enviado correctamente.]')" value="ENVIAR"/>
+							<input type="reset" value="RESETEAR"/>
+						</td>
+					</tr>
+				</table>
+			</form>
+			</div>
+		</div>
+	</div>
+<!--------------------------------------------------------Footer--------------------------------------------------------->
+	<footer>
+	  <a href="#inicio">Volver arriba</a> <!--Enlace interno (Destino)-->
+	  <div>Alex Irazola - Víctor Sabatel - Xabier Garcia - Jagoba Etxegarai</div>
+	</footer>
+</body>
+</html>
